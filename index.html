@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piparote</title>
+<meta name="description" content="Futebol de mesa para dois telemóveis.">
+<meta name="theme-color" content="#0f3d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu">
+  <h1>Piparote</h1>
+  <p class="lead">Futebol de mesa, um telemóvel para cada um.</p>
+
+  <section id="home">
+    <button id="create" class="primary">Criar partida</button>
+    <form id="join">
+      <label for="code">Tens um código?</label>
+      <div class="row">
+        <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE">
+        <button type="submit">Entrar</button>
+      </div>
+    </form>
+    <button id="local">Treinar neste telemóvel</button>
+    <button id="install" hidden>Instalar no telemóvel</button>
+    <p id="ios" class="small" hidden>Para instalar no iPhone: toca em Partilhar e depois em “Adicionar ao ecrã principal”.</p>
+    <details>
+      <summary>Como se joga</summary>
+      <ul>
+        <li>Puxa uma figura para trás e larga, como uma fisga. Para cancelar, volta com o dedo à figura.</li>
+        <li>Acertas na bola e manténs a posse. Falhas, ou a bola acaba num adversário, e perdes a vez.</li>
+        <li>A mesma figura só pode tocar três vezes seguidas.</li>
+        <li>Depois de cada toque, a defesa tem um piparote de bloqueio. Se tocar na bola, volta tudo atrás.</li>
+        <li>Tocar num adversário antes da bola é falta: livre no local ou, dentro da área de quem a faz, penálti.</li>
+        <li>O golo só vale se rematares com a bola na zona de remate, a mais clara.</li>
+        <li>Vista: afasta dois dedos para aproximar, torce-os para rodar e desliza-os os dois para inclinar. O botão redondo faz o mesmo com um só dedo; um toque repõe a vista.</li>
+        <li>A defender, moves o guarda-redes com a barra de baixo, mesmo durante o remate.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="lobby" hidden>
+    <p id="lobbyText" role="status"></p>
+    <output id="bigcode"></output>
+    <button id="share" class="primary">Enviar convite</button>
+    <button id="cancel">Cancelar</button>
+  </section>
+</main>
+
+<div id="game" hidden>
+  <header>
+    <button id="quit" aria-label="Sair da partida">Sair</button>
+    <div id="score"><span id="n0"></span> <b id="s0">0</b><i>:</i><b id="s1">0</b> <span id="n1"></span></div>
+    <div id="clock"></div>
+  </header>
+  <div id="status" role="status"><span id="what"></span><span id="timer"></span><button id="view"></button></div>
+  <div id="stage">
+    <canvas id="pitch"></canvas>
+    <div id="toast" aria-live="polite"></div>
+    <button id="rotate" aria-label="Rodar a vista: arrasta para rodar e inclinar, toca para repor"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5c-1 0-2-.1-3-.2"/><path d="M12 13.5 8.5 16.7l3.5 3.2"/></svg></button>
+    <div id="overlay" hidden><p id="overText"></p><button id="again" class="primary">Jogar outra vez</button></div>
+  </div>
+  <footer>
+    <div id="spin" role="group" aria-label="Efeito">
+      <button data-s="-1">↶ Esquerda</button><button data-s="0">Direto</button><button data-s="1">Direita ↷</button>
+    </div>
+    <div id="defend">
+      <label for="gk">Guarda-redes</label>
+      <input id="gk" type="range" min="-100" max="100" value="0">
+      <button id="pass">Não bloquear</button>
+    </div>
+  </footer>
+</div>
+<script src="peerjs.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
